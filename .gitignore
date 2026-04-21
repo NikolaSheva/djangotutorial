@@ -1,0 +1,35 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.venv/
+venv/
+env/
+uv.lock  # Спорно, но для приложений лучше коммитить
+
+# Django
+*.log
+db.sqlite3
+/media/
+/staticfiles/
+
+# Environment
+.env
+.env.*
+
+# IDE (выберите своё)
+.vscode/
+.idea/
+
+# OS (только если нужно)
+.DS_Store
+Thumbs.db
+
+# pytest (если будете использовать)
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy (если будете использовать)
+.mypy_cache/
