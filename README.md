@@ -1,3 +1,35 @@
+# 📘 Django 5 By Example — Учебный проект блога
+
+Этот проект создан в процессе изучения книги **"Django 5 By Example"** (Antonio Melé).
+
+## 🎯 Цель проекта
+Освоить профессиональную разработку на Django 5+ с использованием современного стека:
+- `uv` для управления зависимостями
+- `cookiecutter-django` для production-ready структуры
+- `PostgreSQL` в качестве базы данных
+- `pre-commit` для автоматической проверки кода
+
+## 🚀 Быстрый старт
+
+```bash
+# Клонировать
+git clone git@github.com:NikolaSheva/djangotutorial.git
+cd djangotutorial
+
+# Установить зависимости
+uv sync
+
+# Создать базу данных PostgreSQL
+createdb djangotutorial
+export DATABASE_URL="postgres://postgres:password@127.0.0.1:5432/djangotutorial"
+
+# Применить миграции
+uv run python manage.py migrate
+
+# Запустить сервер
+uv run uvicorn config.asgi:application --reload
+
+
 # Django Tutorial
 
 Learning Django 5 By Example

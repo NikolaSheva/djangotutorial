@@ -1,0 +1,73 @@
+{# djangotutorial/templates/blog/post/list.html #}
+{% extends "base.html" %}
+
+{% block title %}
+  My Blog
+{% endblock title %}
+{% block content %}
+  <h1>My Blog</h1>
+  <div id="posts-container">{% include "blog/post/list_htmx.html" %}</div>
+  {# Видимая пагинация для всех (прогрессивное улучшение) #}
+  <hr />
+  <div class="pagination-container text-center">
+    {% if page_obj.has_previous %}
+      <a href="?page=1" class="btn btn-sm btn-outline-secondary">« First</a>
+      <a href="?page={{ page_obj.previous_page_number }}"
+         class="btn btn-sm btn-outline-secondary">‹ Previous</a>
+    {% endif %}
+    <span class="mx-2">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}"
+         class="btn btn-sm btn-outline-secondary">Next ›</a>
+      <a href="?page={{ page_obj.paginator.num_pages }}"
+         class="btn btn-sm btn-outline-secondary">Last »</a>
+    {% endif %}
+  </div>
+  <style>
+    .loading-indicator {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #3498db;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .post {
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .end-message {
+      text-align: center;
+      color: #666;
+      padding: 20px;
+      font-style: italic;
+    }
+
+    .pagination-container {
+      margin: 20px 0;
+    }
+
+    .pagination-container .btn {
+      margin: 0 2px;
+    }
+  </style>
+{% endblock content %}

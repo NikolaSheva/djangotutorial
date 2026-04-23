@@ -1,0 +1,24 @@
+{# list_htmx.html - Только посты, без базовой разметки #}
+{% for post in posts %}
+  <article class="post" id="post-{{ post.pk }}">
+    <h2>
+      <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+    </h2>
+    <p class="date">Published {{ post.publish }} by {{ post.author }}</p>
+    <div class="post-body">{{ post.body|truncatewords:30|linebreaks }}</div>
+  </article>
+{% empty %}
+  <p>No posts yet.</p>
+{% endfor %}
+{% if page_obj.has_next %}
+  <div hx-get="?page={{ page_obj.next_page_number }}"
+       hx-trigger="intersect once"
+       hx-swap="afterend"
+       hx-target="this"
+       class="loading-indicator">
+    <div class="spinner"></div>
+    <p>Loading more posts...</p>
+  </div>
+{% else %}
+  <p class="end-message">🎉 You've reached the end!</p>
+{% endif %}

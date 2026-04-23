@@ -1,0 +1,9 @@
+{% if sent %}
+  <h2>Email successfully sent!</h2>
+{% else %}
+  <form method="post">
+    {{ form.as_p }}
+    {% csrf_token %}
+    <button type="submit">Send</button>
+  </form>
+{% endif %}
